@@ -24,7 +24,7 @@ type SendState = "idle" | "sending" | "sent";
 
 export default function LiveDemo() {
   const [title, setTitle] = useState("Your first push");
-  const [body, setBody] = useState("Hey — this notification came from Layla.");
+  const [body, setBody] = useState("Hey — this notification came from Nezuko.");
   const [stack, setStack] = useState<Push[]>([]);
   const [device, setDevice] = useState<"phone" | "desktop">("phone");
   const [sendState, setSendState] = useState<SendState>("idle");
@@ -278,12 +278,12 @@ function MacBook({ latest }: { latest: Push | undefined }) {
                 >
                   <div className="flex items-start gap-2.5">
                     <div className="relative h-6 w-6 shrink-0 overflow-hidden rounded-[5px] bg-gradient-to-br from-accent to-[#3a0785]">
-                      <span className="absolute inset-0 flex items-center justify-center text-[11px] font-semibold text-white">L</span>
+                      <span className="absolute inset-0 flex items-center justify-center text-[11px] font-semibold text-white">N</span>
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
                         <div className="truncate text-[10.5px] font-semibold text-white">
-                          Layla
+                          Nezuko
                         </div>
                         <div className="shrink-0 text-[9px] font-medium text-white/55">now</div>
                       </div>
@@ -375,12 +375,12 @@ function IPhone({ stack }: { stack: Push[] }) {
                 >
                   <div className="flex items-start gap-2">
                     <div className="relative h-6 w-6 shrink-0 overflow-hidden rounded-[5px] bg-gradient-to-br from-accent to-[#3a0785]">
-                      <span className="absolute inset-0 flex items-center justify-center text-[10px] font-semibold text-white">L</span>
+                      <span className="absolute inset-0 flex items-center justify-center text-[10px] font-semibold text-white">N</span>
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
                         <div className="truncate text-[10px] font-semibold text-white">
-                          Layla
+                          Nezuko
                         </div>
                         <div className="shrink-0 text-[9px] font-medium text-white/55">now</div>
                       </div>

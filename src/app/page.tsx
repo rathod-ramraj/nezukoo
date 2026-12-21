@@ -11,6 +11,8 @@ import SnippetPreview from "./_landing/SnippetPreview";
 import Workflow from "./_landing/Workflow";
 import StatsHover from "./_landing/StatsHover";
 import LiveDemo from "./_landing/LiveDemo";
+import LockStory from "./_landing/LockStory";
+import GlassNav from "@/components/ui/GlassNav";
 
 export const dynamic = "force-dynamic";
 
@@ -49,27 +51,12 @@ export default async function Home() {
   if (await getSession()) redirect("/dashboard");
   const stats = await getPublicStats();
   return (
-    <div className="relative w-full overflow-x-hidden bg-black text-white">
-      {/* NAV */}
-      <nav className="fixed inset-x-0 top-0 z-50 border-b border-border/50 bg-black/70 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link href="/" className="flex items-center gap-2">
-            <Image src="/logo.png" alt="Nezuko Web Push" width={28} height={28} priority />
-            <span className="text-lg font-semibold tracking-tight">Nezuko</span>
-          </Link>
-          <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm">
-            <Link href="/auth?tab=signin" className="text-muted hover:text-white transition">Sign in</Link>
-            <Link
-              href="/auth?tab=signup"
-              className="rounded-full bg-accent px-3 py-1.5 sm:px-4 font-medium text-white transition hover:bg-accent-hover"
-            >
-              Get started
-            </Link>
-          </div>
-        </div>
-      </nav>
+    <div className="relative w-full overflow-x-clip bg-black text-white">
+      <GlassNav />
 
-      {/* HERO */}
+      <LockStory delivered={stats?.delivered ?? 0} />
+
+      {/* HERO (kept for reference — replaced by LockStory above)
       <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden pt-24 pb-12 sm:pb-0">
         <GridBackground />
 
@@ -129,6 +116,7 @@ export default async function Home() {
           <p className="mt-6 text-xs text-muted">Free. Self-hostable. Privacy-focused web push notification service.</p>
         </div>
       </section>
+      */}
 
       {/* STATS */}
       {stats && (stats.users > 0 || stats.sites > 0 || stats.subscribers > 0) && (
@@ -137,7 +125,10 @@ export default async function Home() {
             <div className="mb-8 text-center">
               <div className="mb-3 text-xs uppercase tracking-[0.2em] text-accent">Trusted by builders</div>
               <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                A small community, growing quietly.
+                <span className="bg-gradient-to-b from-white to-white/45 bg-clip-text text-transparent">
+                  A small community, growing quietly
+                </span>
+                <span className="text-accent">.</span>
               </h2>
             </div>
             <StatsHover
@@ -158,7 +149,10 @@ export default async function Home() {
           <div className="mb-12 text-center">
             <div className="mb-3 text-xs uppercase tracking-[0.2em] text-accent">Interactive preview</div>
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              See it in action.
+              <span className="bg-gradient-to-b from-white to-white/45 bg-clip-text text-transparent">
+                See it in action
+              </span>
+              <span className="text-accent">.</span>
             </h2>
             <p className="mx-auto mt-3 max-w-md text-sm text-muted">
               Compose a push notification and watch it appear on desktop and mobile.
@@ -173,7 +167,10 @@ export default async function Home() {
         <div className="mx-auto max-w-4xl px-6 text-center">
           <div className="mb-3 text-xs uppercase tracking-[0.2em] text-accent">Install in seconds</div>
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            One file. One script tag.
+            <span className="bg-gradient-to-b from-white to-white/45 bg-clip-text text-transparent">
+              One file. One script tag
+            </span>
+            <span className="text-accent">.</span>
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm text-muted">
             Drop <code className="text-white">nezuko-sw.js</code> at the root of your site, then paste the
@@ -191,7 +188,10 @@ export default async function Home() {
           <div className="mb-10 text-center">
             <div className="mb-3 text-xs uppercase tracking-[0.2em] text-accent">How it works</div>
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Three steps from install to sent.
+              <span className="bg-gradient-to-b from-white to-white/45 bg-clip-text text-transparent">
+                Three steps from install to sent
+              </span>
+              <span className="text-accent">.</span>
             </h2>
           </div>
           <Workflow />
@@ -204,7 +204,10 @@ export default async function Home() {
           <div className="mb-10 text-center">
             <div className="mb-3 text-xs uppercase tracking-[0.2em] text-accent">Privacy by default</div>
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              We don&apos;t know who you are.
+              <span className="bg-gradient-to-b from-white to-white/45 bg-clip-text text-transparent">
+                We don&apos;t know who you are
+              </span>
+              <span className="text-accent">.</span>
               <br />
               <span className="text-muted">And we like it that way.</span>
             </h2>
@@ -261,56 +264,66 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative border-t border-border/50 py-24">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <h2 className="text-3xl sm:text-5xl md:text-[72px] md:leading-[72px] font-semibold tracking-[-1.8px]">
-            Ship a push before
-            <br />
-            <span className="font-sans text-3xl sm:text-5xl md:text-[72px] font-semibold italic leading-tight md:leading-[72px] tracking-[-1.8px] text-[#5d0ad1]">
-              your coffee&apos;s cold.
+      <Footer />
+    </div>
+  );
+}
+
+const FOOTER_LINKS: [string, string][] = [
+  ["FAQ", "/faq"],
+  ["Terms", "/tos"],
+  ["GitHub", "https://github.com/rathod-ramraj"],
+  ["LinkedIn", "https://www.linkedin.com/in/rathod-ramraj/"],
+];
+
+function Footer() {
+  return (
+    <footer className="relative overflow-hidden border-t border-white/10 bg-black/70 backdrop-blur-xl">
+      <div className="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-28">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="text-3xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+            <span className="bg-gradient-to-b from-white to-white/45 bg-clip-text text-transparent">
+              Ship a push before
             </span>
+            <br />
+            <span className="italic text-accent">your coffee&apos;s cold.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-muted">
-            Generate a code, paste the snippet, send your first push. No credit card, no email confirmation, no BS.
-          </p>
           <Link
             href="/auth?tab=signup"
-            className="mt-8 inline-block rounded-full bg-accent px-8 py-3.5 text-sm font-medium text-white shadow-[0_0_60px_rgba(93,10,209,0.5)] transition hover:bg-accent-hover"
+            className="group inline-flex items-center justify-center gap-2 self-start rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-white/90 sm:self-auto"
           >
-            Create your code →
+            Generate my code
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5">
+              <path d="M4 10h12M11 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </Link>
         </div>
-      </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-border/50 py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-muted sm:flex-row sm:px-6">
-          <div className="flex items-center gap-2 text-center sm:text-left">
-            <Image src="/logo.png" alt="Nezuko Web Push" width={16} height={16} className="shrink-0" />
-            <span>Nezuko Web Push — Privacy-focused Web Push Notification Service</span>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <Link href="/" className="hover:text-white transition">Home</Link>
-            <Link href="/faq" className="hover:text-white transition">FAQ</Link>
-            <Link href="/tos" className="hover:text-white transition">Terms of Service</Link>
-            <Link href="/auth?tab=signin" className="hover:text-white transition">Sign in</Link>
-            <Link href="/auth?tab=signup" className="hover:text-white transition">Get Started</Link>
-            <span>·</span>
-            <span>Built by{" "}
-              <a
-                href="https://github.com/rathod-ramraj"
-                target="_blank"
-                rel="noreferrer"
-                className="text-white hover:text-accent"
-              >
-                Ramraj
-              </a>
-            </span>
-          </div>
+        <div className="mt-16 flex flex-col gap-3 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <span>© 2027 Nezuko</span>
+          <nav className="flex gap-5">
+            {FOOTER_LINKS.map(([label, href]) =>
+              href.startsWith("http") ? (
+                <a key={label} href={href} target="_blank" rel="noreferrer" className="transition hover:text-white">
+                  {label}
+                </a>
+              ) : (
+                <Link key={label} href={href} className="transition hover:text-white">
+                  {label}
+                </Link>
+              ),
+            )}
+          </nav>
         </div>
-      </footer>
-    </div>
+      </div>
+
+      <div
+        aria-hidden
+        className="pointer-events-none -mb-[4vw] mt-6 select-none bg-gradient-to-b from-white/[0.14] to-transparent bg-clip-text text-center text-[30vw] font-semibold leading-[0.8] tracking-[-0.07em] text-transparent"
+      >
+        nezuko
+      </div>
+    </footer>
   );
 }
 
