@@ -147,7 +147,7 @@ export default function LockStory({ delivered }: { delivered: number }) {
   return (
     <section ref={ref} style={{ height: `${(N - 1) * 55 + 100}svh` }} className="relative">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <GridBackground />
+        <GridBackground className="[mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]" />
         <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[58%] items-center pl-[7vw] lg:flex">
           <div className="relative h-[12vw] w-full">
           {beats.map((b, i) => (

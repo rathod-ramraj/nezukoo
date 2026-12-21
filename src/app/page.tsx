@@ -9,7 +9,7 @@ import { HoverBorderGradient } from "@/components/ui/HoverBorderGradient";
 import { TextGenerate } from "@/components/ui/TextGenerate";
 import SnippetPreview from "./_landing/SnippetPreview";
 import Workflow from "./_landing/Workflow";
-import StatsHover from "./_landing/StatsHover";
+import BigNumbers from "./_landing/BigNumbers";
 import LiveDemo from "./_landing/LiveDemo";
 import LockStory from "./_landing/LockStory";
 import GlassNav from "@/components/ui/GlassNav";
@@ -119,32 +119,15 @@ export default async function Home() {
       */}
 
       {/* STATS */}
-      {stats && (stats.users > 0 || stats.sites > 0 || stats.subscribers > 0) && (
-        <section className="relative border-t border-border/50 py-16">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="mb-8 text-center">
-              <div className="mb-3 text-xs uppercase tracking-[0.2em] text-accent">Trusted by builders</div>
-              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                <span className="bg-gradient-to-b from-white to-white/45 bg-clip-text text-transparent">
-                  A small community, growing quietly
-                </span>
-                <span className="text-accent">.</span>
-              </h2>
-            </div>
-            <StatsHover
-              items={[
-                { label: "Accounts", value: fmt(stats.users) },
-                { label: "Sites registered", value: fmt(stats.sites) },
-                { label: "Push subscribers", value: fmt(stats.subscribers) },
-                { label: "Notifications delivered", value: fmt(stats.delivered) },
-              ]}
-            />
-          </div>
-        </section>
-      )}
+      <BigNumbers
+        delivered={stats?.delivered ?? 0}
+        subscribers={stats?.subscribers ?? 0}
+        sites={stats?.sites ?? 0}
+        accounts={stats?.users ?? 0}
+      />
 
       {/* LIVE DEMO */}
-      <section className="relative border-t border-border/50 py-24">
+      <section className="relative bg-gradient-to-b from-transparent via-accent/[0.03] to-transparent py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="mb-12 text-center">
             <div className="mb-3 text-xs uppercase tracking-[0.2em] text-accent">Interactive preview</div>
@@ -163,7 +146,7 @@ export default async function Home() {
       </section>
 
       {/* SNIPPET */}
-      <section className="relative border-t border-border/50 py-24">
+      <section className="relative bg-gradient-to-b from-transparent via-white/[0.015] to-transparent py-24">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <div className="mb-3 text-xs uppercase tracking-[0.2em] text-accent">Install in seconds</div>
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -183,7 +166,7 @@ export default async function Home() {
       </section>
 
       {/* WORKFLOW */}
-      <section className="relative border-t border-border/50 py-24">
+      <section className="relative bg-gradient-to-b from-transparent via-accent/[0.03] to-transparent py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="mb-10 text-center">
             <div className="mb-3 text-xs uppercase tracking-[0.2em] text-accent">How it works</div>
@@ -199,7 +182,7 @@ export default async function Home() {
       </section>
 
       {/* PRIVACY BENTO */}
-      <section className="relative border-t border-border/50 py-24">
+      <section className="relative bg-gradient-to-b from-transparent via-white/[0.015] to-transparent py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="mb-10 text-center">
             <div className="mb-3 text-xs uppercase tracking-[0.2em] text-accent">Privacy by default</div>
@@ -278,7 +261,11 @@ const FOOTER_LINKS: [string, string][] = [
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-black/70 backdrop-blur-xl">
+    <footer className="relative overflow-hidden bg-gradient-to-b from-transparent via-black/60 to-black/80 backdrop-blur-xl">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
+      />
       <div className="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-28">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="text-3xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
