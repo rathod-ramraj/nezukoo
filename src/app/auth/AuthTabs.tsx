@@ -105,6 +105,7 @@ function SignInForm({ next }: { next: string }) {
   const [err, setErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [captcha, setCaptcha] = useState<string | null>(null);
+  const [captchaResetKey, setCaptchaResetKey] = useState(0);
 
   function format(v: string) {
     const d = v.replace(/\D/g, "").slice(0, 16);
@@ -119,20 +120,28 @@ function SignInForm({ next }: { next: string }) {
       return;
     }
     setLoading(true);
-    const res = await fetch("/api/auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code, turnstileToken: captcha }),
-    });
-    setLoading(false);
-    if (!res.ok) {
-      const j = await res.json().catch(() => ({}));
-      setErr(j.error || "Invalid code");
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, turnstileToken: captcha }),
+      });
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}));
+        setErr(j.error || "Invalid code");
+        setCaptcha(null);
+        setCaptchaResetKey((k) => k + 1);
+        return;
+      }
+      router.push(next);
+      router.refresh();
+    } catch {
+      setErr("Network error. Please try again.");
       setCaptcha(null);
-      return;
+      setCaptchaResetKey((k) => k + 1);
+    } finally {
+      setLoading(false);
     }
-    router.push(next);
-    router.refresh();
   }
 
   return (
@@ -154,7 +163,7 @@ function SignInForm({ next }: { next: string }) {
       </div>
 
       <div className="mt-4">
-        <Turnstile onToken={setCaptcha} />
+        <Turnstile onToken={setCaptcha} resetKey={captchaResetKey} />
       </div>
 
       {err && <p className="mt-3 text-sm text-red-400">{err}</p>}

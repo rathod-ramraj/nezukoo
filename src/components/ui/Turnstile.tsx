@@ -15,13 +15,16 @@ declare global {
 export function Turnstile({
   onToken,
   theme = "dark",
+  resetKey,
 }: {
   onToken: (token: string | null) => void;
   theme?: "light" | "dark" | "auto";
+  resetKey?: number;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
   const onTokenRef = useRef(onToken);
+  const prevResetKeyRef = useRef(resetKey);
   onTokenRef.current = onToken;
 
   const siteKey =
@@ -78,6 +81,22 @@ export function Turnstile({
       }
     };
   }, [siteKey, theme]);
+
+  useEffect(() => {
+    if (resetKey === undefined || resetKey === prevResetKeyRef.current) return;
+    prevResetKeyRef.current = resetKey;
+    if (!siteKey) {
+      onTokenRef.current("disabled");
+      return;
+    }
+    if (widgetIdRef.current && window.turnstile) {
+      try {
+        window.turnstile.reset(widgetIdRef.current);
+      } catch (err) {
+        console.error("Turnstile reset error:", err);
+      }
+    }
+  }, [resetKey, siteKey]);
 
   if (!siteKey) return null;
 
